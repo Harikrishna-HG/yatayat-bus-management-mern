@@ -8,13 +8,14 @@ const User = ({ isDarkMode }) => {
   const onDelete = async (contactId) => {
     if (!window.confirm('Are you sure you want to delete this message?')) return; // Confirmation dialog before delete
     try {
-      const response = await fetch(`http://localhost:5000/api/bus/${contactId}`, {
+      const response = await fetch(`http://localhost:5000/api/form/${contactId}`, {
         method: 'DELETE',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       if (!response.ok) {
         throw new Error('Failed to delete');
       }
-      setBuses(contacts.filter(contact => contact._id !== contactId)); // Update state after deletion
+      setContacts(contacts.filter(contact => contact._id !== contactId)); // Update state after deletion
     } catch (err) {
       setError('Failed to delete contact');
     }
@@ -25,6 +26,7 @@ const User = ({ isDarkMode }) => {
       try {
         const response = await fetch("http://localhost:5000/api/form/contact", {
           method: "GET",
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         });
         if (!response.ok) {
           throw new Error('Network response was not ok');

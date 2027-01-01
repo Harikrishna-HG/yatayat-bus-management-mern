@@ -13,7 +13,7 @@ const home = async (req, res) => {
 // Get all users data
 const getUsers = async (req, res) => {
   try {
-    const users = await User.find({});
+    const users = await User.find({}).select("-password");
     res.status(200).json(users);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch users' });
@@ -31,12 +31,10 @@ const register = async (req, res) => {
       return res.status(400).json({ msg: 'User Already Exists' });
     }
 
-    // Hash Password
-    const saltRound = 10;
-    const hash_password = await bcrypt.hash(password, saltRound);
-
+    // The user model hashes the password before saving. Hashing it here as well
+    // would store a hash of a hash, which no login could ever match.
     const userCreated = await User.create({
-      username, email, phone, password: hash_password
+      username, email, phone, password
     });
 
     res.status(201).json({
@@ -58,7 +56,7 @@ const login = async (req, res) => {
     // Check if the user exists
     const userExist = await User.findOne({ email });
     if (!userExist) {
-      return res.status(400).json({ message: "Invalid Credentials" });
+      return res.status(401).json({ message: "Invalid email or password" });
     }
 
     // Compare the password
@@ -68,6 +66,7 @@ const login = async (req, res) => {
         msg: "Login successful",
         token: await userExist.generateToken(),
         userId: userExist._id.toString(),
+        isAdmin: userExist.isAdmin,
       });
     } else {
       res.status(401).json({ message: "Invalid email or password" });

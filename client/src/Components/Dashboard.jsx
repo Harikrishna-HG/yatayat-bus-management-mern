@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import Sidebar from './Sidebar';
 import PassengerTable from './PassengerTable';
 import BookingTable from './BookingTable';
@@ -7,6 +7,7 @@ import img from "../assets/test.png";
 import BusCard from './BusInfo';
 import User from './ContactInfo';
 import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
 
 const Dashboard = () => {
@@ -15,9 +16,10 @@ const Dashboard = () => {
 
 
   const navigate = useNavigate();
+  const { logout } = useContext(AuthContext);
   const handleSignOut = () => {
-    // Perform any sign-out logic here (like clearing auth tokens, etc.)
-    
+    logout(); // Remove the login token
+
     // Redirect to the home page
     navigate('/');
   };

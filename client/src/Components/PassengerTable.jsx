@@ -10,6 +10,7 @@ const User = ({ isDarkMode }) => {
       try {
         const response = await fetch("http://localhost:5000/api/auth/users", {
           method: "GET",
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         });
         if (!response.ok) {
           throw new Error('Network response was not ok');
