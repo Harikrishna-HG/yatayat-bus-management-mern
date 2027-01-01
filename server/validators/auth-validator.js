@@ -29,4 +29,19 @@ password:z
 .max(1025,{message:"Password can't be greater 1024 characters long"}),
 });
 
-module.exports = {signupSchema};
+// Login values must be plain strings: an object such as {"$gt": ""} would
+// otherwise be run as a MongoDB query operator.
+const loginSchema = z.object({
+email:z
+.string({required_error:"Email is required"})
+.trim()
+.min(1, {message:"Email is required"})
+.max(255,{message:"Email must be atmost 255 characters long"}),
+
+password:z
+.string({required_error:"Password is required"})
+.min(1, {message:"Password is required"})
+.max(1025,{message:"Password can't be greater 1024 characters long"}),
+});
+
+module.exports = {signupSchema, loginSchema};

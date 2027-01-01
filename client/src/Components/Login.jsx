@@ -35,7 +35,7 @@ const Login = ({ isDarkMode }) => {
         const data = await response.json();
         login(data.token);  // Update the token and isLoggedIn state using context
 
-        if (user.email === 'admin@gmail.com' && user.password === 'admin') {
+        if (data.isAdmin) {
           navigate('/admin');
         } else {
           toast.success("Login Successful");
